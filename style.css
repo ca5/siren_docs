@@ -1,0 +1,443 @@
+/* dub5iren Official Website — Dark Sound System × 8-Bit Rasta Hardware */
+:root {
+  --bg: #080D18;
+  --surface: #111827;
+  --surface-elevated: #1A2336;
+  --border: #273247;
+  --border-bright: #3B4C6B;
+  --red: #FF3333;
+  --gold: #FFCC00;
+  --green: #00CC44;
+  --primary: #FFCC00;
+  --on-primary: #080D18;
+  --text: #E5ECF5;
+  --secondary-text: #A5B5CA;
+  --muted: #6C7D96;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', 'Noto Sans JP', monospace;
+  font-size: 15px;
+  line-height: 1.7;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(136, 153, 170, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(136, 153, 170, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8, 13, 24, 0.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.rasta-strip {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--green) 100%);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.95rem;
+  background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+  filter: brightness(1.1);
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  border: 1px solid var(--border-bright);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav a,
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--secondary-text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a.active,
+.lang-btn:hover {
+  background: var(--gold);
+  color: var(--on-primary);
+  border-color: var(--gold);
+  text-decoration: none;
+}
+
+.lang-btn {
+  color: var(--gold);
+  border-color: var(--border-bright);
+}
+
+/* Hero */
+.hero {
+  padding: 64px 0 48px;
+  border-bottom: 1px solid var(--border);
+  background: radial-gradient(ellipse 70% 50% at 65% 20%, rgba(255, 204, 0, 0.07), transparent 70%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  margin-bottom: 20px;
+}
+
+.badge-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+}
+
+.dot-r { background: var(--red); box-shadow: 0 0 6px var(--red); }
+.dot-y { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+.dot-g { background: var(--green); box-shadow: 0 0 6px var(--green); }
+
+h1 {
+  font-family: 'Press Start 2P', 'Noto Sans JP', monospace;
+  font-size: clamp(1.5rem, 3.3vw, 2.3rem);
+  line-height: 1.35;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-family: 'Press Start 2P', 'Noto Sans JP', monospace;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-family: 'JetBrains Mono', 'Noto Sans JP', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.lead {
+  color: var(--text);
+  font-size: 0.94rem;
+  margin-bottom: 26px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  font-family: 'Press Start 2P', 'Noto Sans JP', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border-bright);
+  background: var(--surface-elevated);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--on-primary);
+  border-color: var(--gold);
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+  text-decoration: none;
+}
+
+.hero-device {
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  padding: 12px;
+  box-shadow: 0 0 42px rgba(255, 204, 0, 0.10);
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.hero-device img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+/* Sections */
+.section {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+
+.card-step {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.62rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+  letter-spacing: 0.06em;
+}
+
+.card-step.step-r { color: var(--red); }
+.card-step.step-y { color: var(--gold); }
+.card-step.step-g { color: var(--green); }
+
+.card p {
+  font-size: 0.86rem;
+  color: var(--secondary-text);
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.shot {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.shot figcaption {
+  font-family: 'Press Start 2P', 'Noto Sans JP', monospace;
+  font-size: 0.58rem;
+  color: var(--secondary-text);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  background: var(--surface-elevated);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+code {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  color: var(--gold);
+  font-size: 0.84rem;
+}
+
+/* Prose / Manual / Policy */
+.prose {
+  max-width: 840px;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 22px;
+}
+
+.prose li {
+  margin-bottom: 7px;
+}
+
+.prose h2 {
+  margin-top: 32px;
+}
+
+.prose h3 {
+  margin-top: 20px;
+}
+
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-left: 4px solid var(--gold);
+  padding: 16px 18px;
+  margin: 18px 0;
+  font-size: 0.88rem;
+}
+
+/* Bilingual toggle */
+html[data-lang="ja"] [data-lang-block="en"] { display: none !important; }
+html[data-lang="en"] [data-lang-block="ja"] { display: none !important; }
+
+/* Footer */
+.site-footer {
+  padding: 32px 0 48px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 780px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 36px 0 32px;
+  }
+}

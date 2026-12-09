@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual — dub5iren</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="rasta-strip"></div>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="dub5iren icon" />
+        <span>dub5iren</span>
+      </a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="index.html">TOP</a>
+        <a href="manual.html" class="active">MANUAL</a>
+        <a href="support.html">SUPPORT</a>
+        <a href="privacy.html">PRIVACY</a>
+        <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section prose">
+      <div data-lang-block="ja">
+        <h1>USER MANUAL</h1>
+        <p class="lead">dub5iren のシンセセクション、ダブディレイ、8 メモリーパッド、AUv3 プラグインおよび MIDI 連携の操作ガイドです。</p>
+
+        <h2>1. SIREN セクション（シンセサイザー）</h2>
+        <p>縦型フェーダーを上下にドラッグしてリアルタイムに音色を操作します（表示数値は MIDI 規格準拠の 0〜127）。</p>
+        <ul>
+          <li><strong>PITCH:</strong> 基本発振周波数を調整します（<code>200 Hz</code> 〜 <code>4,000 Hz</code>）。</li>
+          <li><strong>RATE:</strong> LFO の変調スピードを調整します（<code>0.15 Hz</code> 〜 <code>15 Hz</code>）。現在の LFO 位相に合わせてフェーダー枠がリアルタイムに発光します。</li>
+          <li><strong>DEPTH:</strong> LFO によるピッチ変調の深さを調整します（±1 オクターブ相当の FM セント変調）。</li>
+          <li><strong>OSC（オシレーター波形）:</strong>
+            <ul>
+              <li><code>S1</code> — 純粋で丸い王道サイン波（太いベースドロップや定番サイレンに最適）</li>
+              <li><code>S2</code> — 2 倍音を加えた存在感のあるデュアルサイン波</li>
+              <li><code>NZ</code> — Game Boy APU 風の 15-bit LFSR を再現したピッチ可変 Lo-Fi チップチューン・ノイズ</li>
+              <li><code>SQ</code> — アナログ 555 回路を彷彿とさせる倍音豊かな極太スクエア波</li>
+            </ul>
+          </li>
+          <li><strong>LFO（変調シェイプ）:</strong>
+            <ul>
+              <li><code>SIN</code> — 滑らかに上下する王道ローリングサイレン</li>
+              <li><code>TRI</code> — 直線的に上下するシャープなサイレン</li>
+              <li><code>SQR</code> — 2 音程を高速往復するレーザー / アラーム効果</li>
+              <li><code>PUL</code> — RATE 周期の前半 50% のみ発音するパルスゲート（チョップド / マシンガン効果）</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2>2. DELAY セクション（自己発振ダブディレイ）</h2>
+        <ul>
+          <li><strong>TIME:</strong> ディレイの遅延時間（<code>50 ms</code> 〜 <code>1.0 sec</code>）。エコー周期に合わせてフェーダー枠が発光します。</li>
+          <li><strong>FDBK:</strong> フィードバック帰還量（<code>0%</code> 〜 <code>110%</code>）。90% 以上に上げると自己発振（セルフオシレーション）を開始し、フィードバックループ内の <code>tanh</code> ソフトクリッパーにより温かく飽和します。</li>
+          <li><strong>FILT:</strong> フィードバックループ内の統合フィルター。中央（約 <code>64</code>）でバイパス、下方向へ下げるとハイパスフィルター（HPF：シャリッと抜ける高域エコー）、上方向へ上げるとローパスフィルター（LPF：温かく丸いダブエコー）がかかります。</li>
+          <li><strong>MIX:</strong> ドライ音とディレイ音のブレンドバランスを調整します。</li>
+        </ul>
+
+        <h2>3. アクションボタン &amp; MEMORY SLOTS（8 パッド）</h2>
+        <ul>
+          <li><strong><code>TRIG</code>:</strong> 押している間、現在のフェーダー設定でサイレンを発音します（ゼロ位相スタート）。</li>
+          <li><strong><code>CUT</code>（ECHO CUT）:</strong> 押している間、ディレイ入力への信号とエコー出力を瞬時にミュートします。自己発振中のブレイクやドロップ演出に最適です。</li>
+          <li><strong>パッド <code>1</code>〜<code>8</code>:</strong> 押している間、そのスロットのプリセットを即座に読み込み＆発音します。現在選択中のスロットはゴールドに点灯します。</li>
+          <li><strong><code>STORE</code>:</strong> タップして赤点灯させた状態で任意のパッド（<code>1</code>〜<code>8</code>）をタップすると、現在の設定をそのスロットに上書き保存します。</li>
+          <li><strong><code>RESET</code>:</strong> タップしてイエロー点灯させた状態で任意のパッドをタップすると、工場出荷時のファクトリープリセットに復元します。</li>
+        </ul>
+        <div class="callout">
+          <strong>自動保存について:</strong> Standalone アプリではプリセットの変更が自動的に端末内へ保存されます。AUv3 プラグインとして DAW 上で使用した場合は、ホスト DAW のプロジェクトごとに 8 スロットすべての状態が保存・復元されます。
+        </div>
+
+        <h2>4. AUv3 プラグイン &amp; 外部 MIDI コントローラー</h2>
+        <ul>
+          <li><strong>AUv3 ホストでの利用:</strong> AUM・GarageBand・Logic Pro for iPad・Drambo などのホストアプリで Audio Unit Instrument 一覧から <strong><code>Ca5: dub5iren</code></strong> を選択してください。</li>
+          <li><strong>MIDI ノートマッピング:</strong> 外部 MIDI キーボードやパッドコントローラー、シーケンサーから <strong><code>C3</code>〜<code>G3</code>（MIDI Note <code>60</code>〜<code>67</code>）</strong> を送信すると、対応するメモリースロット <code>1</code>〜<code>8</code> が切り替わって直接発音します。</li>
+        </ul>
+      </div>
+
+      <div data-lang-block="en">
+        <h1>USER MANUAL</h1>
+        <p class="lead">Complete reference for the dub5iren synth engine, self-oscillating dub delay, 8 memory pads, AUv3 hosting, and MIDI note mapping.</p>
+
+        <h2>1. SIREN Section (Synthesizer)</h2>
+        <p>Drag any vertical fader up or down for tactile real-time control (display values scale from 0–127).</p>
+        <ul>
+          <li><strong>PITCH:</strong> Base oscillator frequency from <code>200 Hz</code> to <code>4,000 Hz</code>.</li>
+          <li><strong>RATE:</strong> LFO modulation rate from <code>0.15 Hz</code> to <code>15 Hz</code>. The fader glows in real time with the LFO phase.</li>
+          <li><strong>DEPTH:</strong> LFO pitch modulation depth (up to ±1 octave FM cent sweep).</li>
+          <li><strong>OSC (Oscillator Mode):</strong>
+            <ul>
+              <li><code>S1</code> — Pure, round classic sine wave (great for traditional sirens and deep drops)</li>
+              <li><code>S2</code> — Dual sine with added 2nd harmonic for extra punch</li>
+              <li><code>NZ</code> — Game Boy-style 15-bit LFSR pitch-tunable Lo-Fi chiptune noise</li>
+              <li><code>SQ</code> — Fat, overtone-rich square wave inspired by analog 555 dub sirens</li>
+            </ul>
+          </li>
+          <li><strong>LFO (Modulation Shape):</strong>
+            <ul>
+              <li><code>SIN</code> — Smooth classic rolling siren sweep</li>
+              <li><code>TRI</code> — Linear up-and-down sharp sweep</li>
+              <li><code>SQR</code> — Rapid two-tone laser &amp; alarm alternation</li>
+              <li><code>PUL</code> — Chopped rhythmic pulse gate (50% duty cycle synced to RATE)</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2>2. DELAY Section (Self-Oscillating Dub Delay)</h2>
+        <ul>
+          <li><strong>TIME:</strong> Delay time from <code>50 ms</code> to <code>1.0 sec</code>, with live cycle phase glow.</li>
+          <li><strong>FDBK:</strong> Feedback amount from <code>0%</code> to <code>110%</code>. Above 90% the delay enters controlled self-oscillation with soft-clipping <code>tanh</code> saturation inside the feedback path.</li>
+          <li><strong>FILT:</strong> Bipolar feedback filter — center (around <code>64</code>) is bypassed, lower half engages a crisp High-Pass Filter (HPF), and upper half engages a warm Low-Pass Filter (LPF).</li>
+          <li><strong>MIX:</strong> Blends dry siren signal with wet dub echo.</li>
+        </ul>
+
+        <h2>3. Action Buttons &amp; MEMORY SLOTS (8 Pads)</h2>
+        <ul>
+          <li><strong><code>TRIG</code>:</strong> Hold to trigger the siren with current fader settings (zero-phase attack for punchy onset).</li>
+          <li><strong><code>CUT</code> (ECHO CUT):</strong> Momentarily kills both delay input and echo output — ideal for dramatic drops and rhythmic dub muting.</li>
+          <li><strong>Pads <code>1</code>–<code>8</code>:</strong> Press and hold any pad to immediately recall and play that preset slot. The active slot glows gold.</li>
+          <li><strong><code>STORE</code>:</strong> Tap <code>STORE</code> (lights red), then tap any pad (<code>1</code>–<code>8</code>) to save your current settings into that slot.</li>
+          <li><strong><code>RESET</code>:</strong> Tap <code>RESET</code> (lights yellow), then tap any pad to restore its original factory preset.</li>
+        </ul>
+        <div class="callout">
+          <strong>State Persistence:</strong> In Standalone mode, your edited patches auto-save locally on your device. When loaded as an AUv3 plugin, all 8 memory slots and parameters save and recall automatically with your DAW project.
+        </div>
+
+        <h2>4. AUv3 Hosting &amp; External MIDI Control</h2>
+        <ul>
+          <li><strong>AUv3 Plugin:</strong> Inside AUM, GarageBand, Logic Pro for iPad, Drambo, or any AUv3 host, add an Audio Unit Instrument and select <strong><code>Ca5: dub5iren</code></strong>.</li>
+          <li><strong>MIDI Note Mapping:</strong> Send MIDI Notes <strong><code>C3</code>–<code>G3</code> (Notes <code>60</code>–<code>67</code>)</strong> from an external MIDI keyboard, drum pad controller, or sequencer to recall and trigger memory slots <code>1</code>–<code>8</code> directly.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; Ca5 · dub5iren</div>
+      <div class="footer-links">
+        <a href="index.html">Top</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

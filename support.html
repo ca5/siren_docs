@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — dub5iren</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="rasta-strip"></div>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="dub5iren icon" />
+        <span>dub5iren</span>
+      </a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="index.html">TOP</a>
+        <a href="manual.html">MANUAL</a>
+        <a href="support.html" class="active">SUPPORT</a>
+        <a href="privacy.html">PRIVACY</a>
+        <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section prose">
+      <div data-lang-block="ja">
+        <h1>SUPPORT &amp; FAQ</h1>
+        <p class="lead">dub5iren の動作環境、よくある質問、不具合報告・お問い合わせ先のご案内です。</p>
+
+        <h2>動作環境</h2>
+        <ul>
+          <li><strong>対応 OS:</strong> iOS 15.0 以降 / iPadOS 15.0 以降</li>
+          <li><strong>対応フォーマット:</strong> Standalone アプリ、AUv3 Instrument Extension（<code>Ca5: dub5iren</code>）</li>
+          <li><strong>外部機器:</strong> CoreMIDI 対応 USB / Bluetooth MIDI コントローラー、クラスコンプライアント USB オーディオインターフェース対応</li>
+        </ul>
+
+        <h2>よくある質問（FAQ）</h2>
+        <h3>Q. 音が出ない・ディレイの残響が止まらない</h3>
+        <p>端末の消音モード（サイレントスイッチ）や音量が下がっていないかご確認ください。また <code>FDBK</code> を高く設定して自己発振が鳴り続けている場合は、<code>CUT</code>（ECHO CUT）を押すか <code>FDBK</code> フェーダーを下げることで瞬時に止められます。</p>
+
+        <h3>Q. 別の DAW から dub5iren を AUv3 プラグインとして使いたい</h3>
+        <p>AUM・GarageBand・Logic Pro for iPad などの AUv3 ホストアプリで、Audio Unit Instrument 一覧から <code>Ca5: dub5iren</code> を選択してください。インストール直後に一覧に出ない場合は、一度 Standalone の dub5iren を起動してからホストアプリを開き直してください。</p>
+
+        <h3>Q. 外部 MIDI パッド / キーボードで鳴らすためのノート番号は？</h3>
+        <p>MIDI ノート <strong><code>C3</code>〜<code>G3</code>（ノート番号 <code>60</code>〜<code>67</code>）</strong> がメモリーパッド <code>1</code>〜<code>8</code> に 1 対 1 で割り当てられています。</p>
+
+        <h3>Q. プリセットを保存・初期化したい</h3>
+        <p><code>STORE</code> をタップ（赤点灯）してから保存先のパッド（<code>1</code>〜<code>8</code>）をタップすると上書き保存されます。元のファクトリープリセットへ戻したい場合は <code>RESET</code> をタップ（黄点灯）してから対象パッドをタップしてください。</p>
+
+        <h2>お問い合わせ・不具合報告</h2>
+        <div class="callout">
+          不具合のご報告・機能リクエスト・ご質問は GitHub Issues またはメールにて受け付けています。<br /><br />
+          ・<strong>GitHub Issues:</strong> <a href="https://github.com/ca5/siren/issues" target="_blank" rel="noopener">https://github.com/ca5/siren/issues</a><br />
+          ・<strong>メール:</strong> <a href="mailto:ca54makske@gmail.com">ca54makske@gmail.com</a>
+        </div>
+      </div>
+
+      <div data-lang-block="en">
+        <h1>SUPPORT &amp; FAQ</h1>
+        <p class="lead">System requirements, troubleshooting tips, and contact channels for dub5iren.</p>
+
+        <h2>System Requirements</h2>
+        <ul>
+          <li><strong>OS:</strong> iOS 15.0+ / iPadOS 15.0+</li>
+          <li><strong>Extensions Included:</strong> Standalone App and AUv3 Audio Unit Instrument Extension (<code>Ca5: dub5iren</code>)</li>
+          <li><strong>Hardware:</strong> Supports CoreMIDI USB / Bluetooth controllers and class-compliant USB audio interfaces</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <h3>Q. No sound, or delay feedback keeps self-oscillating</h3>
+        <p>Check your device volume and mute switch. If the dub delay is self-oscillating with high <code>FDBK</code>, press and hold <code>CUT</code> (Echo Cut) or lower the <code>FDBK</code> fader to silence the feedback loop immediately.</p>
+
+        <h3>Q. How do I load dub5iren inside AUM, GarageBand, or Logic Pro?</h3>
+        <p>Add an Audio Unit Instrument track in your AUv3 host and select <strong><code>Ca5: dub5iren</code></strong>. If it does not appear immediately after installing, launch the standalone dub5iren app once so iOS registers the Audio Unit extension.</p>
+
+        <h3>Q. Which MIDI notes trigger the 8 memory pads?</h3>
+        <p>Memory pads <code>1</code>–<code>8</code> respond directly to MIDI Notes <strong><code>C3</code>–<code>G3</code> (MIDI Note numbers <code>60</code>–<code>67</code>)</strong>.</p>
+
+        <h3>Q. How do I save or reset a preset pad?</h3>
+        <p>Tap <code>STORE</code> (lights red) then tap a pad (<code>1</code>–<code>8</code>) to save your current settings. To restore a factory preset, tap <code>RESET</code> (lights yellow) then tap the pad you want to reset.</p>
+
+        <h2>Contact &amp; Bug Reports</h2>
+        <div class="callout">
+          For bug reports, feature requests, or support inquiries:<br /><br />
+          • <strong>GitHub Issues:</strong> <a href="https://github.com/ca5/siren/issues" target="_blank" rel="noopener">https://github.com/ca5/siren/issues</a><br />
+          • <strong>Email:</strong> <a href="mailto:ca54makske@gmail.com">ca54makske@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; Ca5 · dub5iren</div>
+      <div class="footer-links">
+        <a href="index.html">Top</a>
+        <a href="manual.html">Manual</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
